@@ -1,6 +1,10 @@
-type Project = {
+export type ProjectAccent = 'emerald' | 'blue' | 'amber' | 'red'
+
+export type Project = {
   name: string
   description: string
+  bullets: string[]
+  headlineMetrics: { value: string; label: string }[]
   link: string
   video: string
   id: string
@@ -8,7 +12,7 @@ type Project = {
   githubUrl?: string
 }
 
-type WorkExperience = {
+export type WorkExperience = {
   company: string
   title: string
   start: string
@@ -16,6 +20,7 @@ type WorkExperience = {
   link: string
   id: string
   location: string
+  highlights?: { value: string; label: string; color: ProjectAccent }[]
   accomplishments: string[]
   logo?: string
 }
@@ -32,11 +37,48 @@ type SocialLink = {
   link: string
 }
 
+export const IMPACT_HEADLINE_METRICS: {
+  value: string
+  label: string
+  sublabel: string
+}[] = [
+  {
+    value: '165%',
+    label: 'Consumption Quota',
+    sublabel: 'FY26 Databricks Field Engineering',
+  },
+  {
+    value: '140%',
+    label: 'AL Quota Attainment',
+    sublabel: 'Greenfield F500 Account Launches',
+  },
+  {
+    value: '21+',
+    label: 'Greenfield F500 Accounts',
+    sublabel: 'Retail, Travel & Hospitality',
+  },
+  {
+    value: '10+',
+    label: 'Fortune 500 Deployments',
+    sublabel: 'Multi-Agent, Voice & RAG Systems',
+  },
+]
+
 export const PROJECTS: Project[] = [
   {
     name: 'Multi-Agent Retail Ops Reference Architecture',
     description:
-      'A reusable, Lakehouse-native blueprint for retail operations: a Supervisor agent coordinating specialized sub-agents (forecasting, dynamic pricing, inventory, labor) over an end-to-end pipeline - ingestion to medallion architecture to governed serving to agent execution. Grounded in real data via natural-language analytics and governed functions, it cut evaluation cycles for Fortune 500 retailers from months to weeks and has been reused across multiple engagements.',
+      'Reusable Lakehouse-native Supervisor + 4 specialized retail ops sub-agents that compressed Fortune 500 retailer evaluation cycles from months to weeks.',
+    headlineMetrics: [
+      { value: 'Mos → Wks', label: 'Eval Cycle' },
+      { value: '4 Agents', label: 'Orchestrated' },
+      { value: 'F500', label: 'Reused Blueprint' },
+    ],
+    bullets: [
+      'Greenfield **Fortune 500 retail** accounts needed a production-grade way to evaluate multi-agent AI on live operational data instead of slideware.',
+      'Architected a reusable **Supervisor agent** coordinating **4 specialized sub-agents** (forecasting, dynamic pricing, inventory, labor) over a **Delta Lake medallion** pipeline with **Unity Catalog** functions, **Agent Bricks**, and **Genie**.',
+      'Cut customer evaluation cycles from **months to weeks**, reused across multiple **Fortune 500** engagements, and helped drive **165% of consumption quota** and **140% of AL quota**.',
+    ],
     link: 'https://www.databricks.com/product/artificial-intelligence',
     video: '',
     id: 'project-maops',
@@ -53,7 +95,17 @@ export const PROJECTS: Project[] = [
   {
     name: 'Generative-Agents Retail Simulation',
     description:
-      'A Stanford Smallville-inspired retail simulation where LLM-driven customer agents make autonomous purchasing decisions and stream live events into a multi-agent operations platform - forecasting, pricing, inventory, and labor - with human-in-the-loop approvals. Built as a flagship, re-skinnable demo so a believable agentic-operations story could be told on real streaming data instead of slideware.',
+      'Stanford Smallville-inspired live LLM shopper simulation feeding a streaming multi-agent ops platform with human-in-the-loop executive approvals.',
+    headlineMetrics: [
+      { value: 'Live Stream', label: 'Real-Time Events' },
+      { value: 'HITL', label: 'Approval Loop' },
+      { value: 'Re-skinnable', label: 'F500 Demo' },
+    ],
+    bullets: [
+      'C-suite retail buyers were skeptical of static AI demos built on canned prompts rather than live, continuously changing store operations.',
+      'Built a **Stanford Smallville-inspired** simulation where autonomous **LLM shopper agents** stream live purchasing events into a **Databricks** multi-agent ops loop (forecasting, pricing, inventory, labor) with **human-in-the-loop** approvals.',
+      'Became a flagship, re-skinnable **C-suite discovery demo** across greenfield retail accounts, accelerating executive briefings into **committed multi-month POCs**.',
+    ],
     link: 'https://www.databricks.com/product/artificial-intelligence',
     video: '',
     id: 'project-smallville',
@@ -67,46 +119,124 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    name: 'Browser AI Agents on Databricks Apps',
+    name: 'Browser AI Agents on Databricks Apps (CODA)',
     description:
-      'A reference deployment of browser-controlling AI agents running on Databricks Apps, with end-to-end Make-based deployment automation on a managed workspace. Used as a live, customer-facing demo to advance agentic-discovery conversations and show that autonomous, tool-using agents can run production-grade on the platform.',
+      'Multi-agent coding workbench running Claude Code, Codex, Gemini CLI, and OpenCode inside Databricks Apps with 39 built-in skills and automatic MLflow tracing.',
+    headlineMetrics: [
+      { value: '4 Agents', label: 'In Browser' },
+      { value: '39 Skills', label: 'Built-In' },
+      { value: 'MLflow + UC', label: 'Governed' },
+    ],
+    bullets: [
+      'Enterprise engineering teams wanted browser-accessible AI coding agents without giving up **Unity Catalog governance**, **AI Gateway** routing, or full auditability.',
+      'Built **CODA** on **Databricks Apps** with **WebSocket terminal I/O**, **4 frontier coding agents** (Claude Code, Codex, Gemini CLI, OpenCode), **39 Databricks skills**, OAuth workspace access, and **MLflow Stop-hook tracing** queryable in **Genie**.',
+      'Shipped with 1-command `Makefile` automation as a live customer-facing reference deployment advancing **enterprise agentic discovery**.',
+    ],
     link: 'https://github.com/KabeerThockchom/coding-agents-databricks-apps',
     video: '',
     id: 'project-coda',
     techStack: [
       'Databricks Apps',
-      'Browser Agents',
+      'Claude Code / Codex',
+      'AI Gateway',
+      'MLflow Tracing',
+      'Unity Catalog',
+      'WebSockets',
       'Python',
-      'Make',
-      'Tool-Use Agents',
     ],
     githubUrl:
       'https://github.com/KabeerThockchom/coding-agents-databricks-apps',
   },
   {
-    name: 'Portfolio AI - Voice-Enabled Financial Assistant',
+    name: 'EY Voice - Real-Time AI Call Center Platform',
     description:
-      "A voice-powered AI financial assistant that transforms how you interact with market data. Speak naturally to access real-time stock charts, company profiles, analyst recommendations, earnings calendars, and trending tickers - all through voice commands powered by Azure OpenAI's GPT-4 real-time API. Features WebRTC low-latency audio streaming, 7 interactive data-visualization types, intelligent function calling for dynamic retrieval, and swipe-gesture content history.",
-    link: 'https://finprometheus.vercel.app/',
-    video:
-      'https://drive.google.com/file/d/1oT3xnwTZi8zCe6ZMcJKGuIJqAsPttJKA/view?usp=drive_link',
-    id: 'project-portfolioai',
-    techStack: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Azure OpenAI Realtime',
-      'WebRTC',
-      'Yahoo Finance API',
-      'ApexCharts',
-      'Tailwind CSS',
+      'Real-time speech-to-text + LLM call center platform cutting handle time 45% and automating 75% of tickets across 1M+ monthly calls; presented at NVIDIA GTC 2025.',
+    headlineMetrics: [
+      { value: '1M+ / mo', label: 'Calls Analyzed' },
+      { value: '-45%', label: 'Resolution Time' },
+      { value: '$1.2M', label: 'Funding Won' },
     ],
-    githubUrl: 'https://github.com/KabeerThockchom/portfolio-ai-nxt',
+    bullets: [
+      'Enterprise contact centers across **10+ global clients** faced high average handle times and manual ticket triage across **1M+ monthly calls**.',
+      'Engineered an end-to-end streaming **speech-to-text + Azure OpenAI** pipeline with **FastAPI**, **Azure Functions**, and **MSSQL** for live transcription, intent classification, automated ticket routing, and real-time agent-assist.',
+      'Cut call resolution time by **45%**, automated **75% of tickets**, presented on stage at **NVIDIA GTC 2025 (500+ attendees)**, and secured **$1.2M in funding**.',
+    ],
+    link: 'https://genaiccdeploy.azurewebsites.net/',
+    video:
+      'https://drive.google.com/file/d/156tYjIsuSYuKiqOXkwKdfgZ1l5xfi7S1/view?usp=drive_link',
+    id: 'project-eyvoice',
+    techStack: [
+      'React',
+      'Azure OpenAI',
+      'Speech-to-Text',
+      'FastAPI',
+      'Azure Functions',
+      'MSSQL',
+      'Docker',
+    ],
+  },
+  {
+    name: 'EYLAR - Enterprise Agentic RAG Platform',
+    description:
+      'On-premise, zero-trust Agentic RAG platform deployed at 5 Fortune 500 companies, cutting retrieval latency 60% and lifting answer accuracy 35%.',
+    headlineMetrics: [
+      { value: '5 F500s', label: 'Deployed' },
+      { value: '-60%', label: 'Latency' },
+      { value: '+35%', label: 'Accuracy' },
+    ],
+    bullets: [
+      'Regulated **Fortune 500** enterprises needed grounded LLM search over sensitive internal PDFs, decks, and spreadsheets with **zero external data egress**.',
+      'Architected an on-premise, zero-trust **Agentic RAG** platform with multi-format parsing, adaptive chunking, **LangGraph** orchestration over **Qdrant** + local **Ollama** inference, and inline source citations.',
+      'Deployed across **5 Fortune 500 companies**, cutting query latency by **60%** and lifting response accuracy by **35%**.',
+    ],
+    link: 'https://www.youtube.com/watch?v=Ra3PvUVTPc4',
+    video:
+      'https://drive.google.com/file/d/1iYCLIs7553I11xkgzTnHVHdfGPERA6lj/view?usp=drive_link',
+    id: 'project-eylar',
+    techStack: ['React', 'LangGraph', 'Qdrant', 'Ollama', 'RAG', 'Docker'],
+  },
+  {
+    name: 'BottegaAI - Restaurant Voice Agent',
+    description:
+      'Multilingual ReAct phone ordering voice agent (50+ languages) integrated with restaurant POS & Stripe, cutting order time 40% and lifting upsells 25%.',
+    headlineMetrics: [
+      { value: '50+ Langs', label: 'Voice Support' },
+      { value: '-40%', label: 'Order Time' },
+      { value: '+25%', label: 'Upsell Lift' },
+    ],
+    bullets: [
+      'High-volume restaurants lost phone revenue during peak dinner hours due to missed calls, long hold times, and language barriers.',
+      'Built a **ReAct tool-use voice agent** with **Claude**, **Twilio**, and **Stripe** on **AWS EC2** handling menu Q&A, allergen checks, direct POS order entry, and contextual upselling across **50+ languages**.',
+      'Reduced average order-processing time by **40%** and lifted upselling revenue by **25%** through real-time personalization.',
+    ],
+    link: 'https://www.loom.com/share/4ec3f363d5534b7eb55f9b0b804ec361?sid=eaba42a8-56da-454f-b7ea-c187236fbb24',
+    video:
+      'https://www.loom.com/share/4ec3f363d5534b7eb55f9b0b804ec361?sid=eaba42a8-56da-454f-b7ea-c187236fbb24',
+    id: 'project-bottega',
+    techStack: [
+      'React',
+      'Twilio',
+      'Claude',
+      'ReAct Agents',
+      'Stripe',
+      'AWS EC2',
+      'Docker',
+    ],
   },
   {
     name: 'Text2SQL - Natural Language Analytics Engine',
     description:
-      'An adaptive Text-to-SQL platform that converts natural language into precise SQL: query intent classification, schema-aware prompt engineering, and continuous-learning feedback loops, with 100+ chart types and flexible export. Reached 500+ users and reduced analyst workload by ~70% by letting business teams self-serve insights.',
+      'Schema-aware Text-to-SQL engine with 100+ chart types reaching 500+ users and cutting ad-hoc analyst workload by ~70%.',
+    headlineMetrics: [
+      { value: '500+', label: 'Active Users' },
+      { value: '-70%', label: 'Analyst Load' },
+      { value: '100+', label: 'Chart Types' },
+    ],
+    bullets: [
+      'Business stakeholders waited days on analysts for repetitive ad-hoc SQL queries and recurring BI charts.',
+      'Built an adaptive **Text-to-SQL** engine combining query intent classification, **Qdrant** schema retrieval, **OpenAI + Claude** SQL generation with feedback loops, and **100+ interactive Plotly visualizations** on **FastAPI + Docker**.',
+      'Adopted by **500+ users** and reduced ad-hoc analyst workload by **~70%** through instant self-serve analytics.',
+    ],
     link: 'https://text2sql.fly.dev',
     video:
       'https://drive.google.com/file/d/1dUvFzEmn0e5xz2SsDUUBPUYxhTH9TyOY/view?usp=drive_link',
@@ -124,55 +254,69 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/KabeerThockchom/Text2SQLAI',
   },
   {
-    name: 'EY Voice - Real-Time AI Call Center Platform',
+    name: 'Portfolio AI - Voice-Enabled Financial Assistant',
     description:
-      'An enterprise, real-time AI call-center platform: a speech-to-text plus LLM pipeline for live call analysis, automated ticket routing, and agent-assist. Drove a 45% reduction in call resolution time and automated 75% of tickets across 10+ enterprise clients handling 1M+ calls per month. Presented as a keynote at NVIDIA GTC 2025 and secured $1.2M in funding.',
-    link: 'https://genaiccdeploy.azurewebsites.net/',
-    video:
-      'https://drive.google.com/file/d/156tYjIsuSYuKiqOXkwKdfgZ1l5xfi7S1/view?usp=drive_link',
-    id: 'project-eyvoice',
-    techStack: [
-      'React',
-      'Azure OpenAI',
-      'Speech-to-Text',
-      'FastAPI',
-      'Azure Functions',
-      'MSSQL',
-      'Docker',
+      'WebRTC real-time voice financial assistant with 7 live chart views, earnings calendars, and dynamic tool calling over Yahoo Finance market data.',
+    headlineMetrics: [
+      { value: 'WebRTC', label: 'Live Voice' },
+      { value: '7 Charts', label: 'Visualizations' },
+      { value: 'GPT-4 RT', label: 'Function Calling' },
     ],
+    bullets: [
+      'Investors had to click across fragmented tabs to pull real-time stock charts, analyst ratings, and earnings dates.',
+      'Wired **Azure OpenAI GPT-4 Realtime API** over **WebRTC** in **Next.js + TypeScript**, using live function calling against **Yahoo Finance** to render **7 interactive ApexCharts views** with swipe-gesture history.',
+      'Delivered **sub-second hands-free market analysis**, turning multi-tab equity research into a single spoken prompt.',
+    ],
+    link: 'https://finprometheus.vercel.app/',
+    video:
+      'https://drive.google.com/file/d/1oT3xnwTZi8zCe6ZMcJKGuIJqAsPttJKA/view?usp=drive_link',
+    id: 'project-portfolioai',
+    techStack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Azure OpenAI Realtime',
+      'WebRTC',
+      'Yahoo Finance API',
+      'ApexCharts',
+      'Tailwind CSS',
+    ],
+    githubUrl: 'https://github.com/KabeerThockchom/portfolio-ai-nxt',
   },
   {
-    name: 'BottegaAI - Restaurant Voice Agent',
+    name: 'ETF AI',
     description:
-      'An AI voice agent built on a ReAct architecture with tool-use for menu querying, order processing, and upselling. Handles the full customer journey over the phone, integrates with POS systems, and supports 50+ languages - achieving a 40% reduction in order-processing time and a 25% lift in upselling through personalization.',
-    link: 'https://www.loom.com/share/4ec3f363d5534b7eb55f9b0b804ec361?sid=eaba42a8-56da-454f-b7ea-c187236fbb24',
-    video:
-      'https://www.loom.com/share/4ec3f363d5534b7eb55f9b0b804ec361?sid=eaba42a8-56da-454f-b7ea-c187236fbb24',
-    id: 'project-bottega',
-    techStack: [
-      'React',
-      'Twilio',
-      'Claude',
-      'ReAct Agents',
-      'Stripe',
-      'AWS EC2',
-      'Docker',
+      'Natural-language ETF intelligence platform on Snowflake processing 10K+ daily queries at 95% accuracy.',
+    headlineMetrics: [
+      { value: '10K+ / day', label: 'Queries' },
+      { value: '95%', label: 'Accuracy' },
+      { value: 'Snowflake', label: 'Data Cloud' },
     ],
-  },
-  {
-    name: 'EYLAR - Enterprise Agentic RAG Platform',
-    description:
-      'An on-premise, zero-trust Agentic RAG platform for enterprise knowledge search: multi-format document parsing (PDF, PPT, Word, Excel), chunking and embedding pipelines, and vector retrieval with transparent in-line citations. Deployed across 5 Fortune 500 companies, reducing latency by 60% and improving response accuracy by 35%.',
-    link: 'https://www.youtube.com/watch?v=Ra3PvUVTPc4',
+    bullets: [
+      'Investment analysts at an ETF firm spent hours manually writing **Snowflake** SQL to compare fund holdings, flows, and performance.',
+      'Architected schema-aware SQL generation, validation, and real-time financial visualization over **Snowflake**, **OpenAI**, **React**, and **Docker**.',
+      'Processed **10K+ daily queries** at **95% accuracy**, streamlining daily ETF investment decision-making.',
+    ],
+    link: 'https://prod.quantie.com/',
     video:
-      'https://drive.google.com/file/d/1iYCLIs7553I11xkgzTnHVHdfGPERA6lj/view?usp=drive_link',
-    id: 'project-eylar',
-    techStack: ['React', 'LangGraph', 'Qdrant', 'Ollama', 'RAG', 'Docker'],
+      'https://drive.google.com/file/d/1m6AdQYB-GxmgYwFx4Fp04wxOTGIfVmyP/view?usp=drive_link',
+    id: 'project-etfai',
+    techStack: ['React', 'Snowflake', 'OpenAI', 'Docker'],
   },
   {
     name: 'Generative UI Banking POC',
     description:
-      'A dynamic UI-generation system for a banking client: an AI chatbot that renders contextually appropriate visual components in real time during customer conversations, built with LangGraph.js, GPT-4o-mini, and the Vercel AI SDK.',
+      'Real-time Generative UI banking copilot dynamically streaming tailored financial widgets using LangGraph.js and the Vercel AI SDK.',
+    headlineMetrics: [
+      { value: 'GenUI', label: 'Dynamic Widgets' },
+      { value: 'LangGraph', label: 'State Routing' },
+      { value: 'Banking', label: 'Enterprise POC' },
+    ],
+    bullets: [
+      'Plain-text banking chatbots forced customers to parse walls of text when reviewing balances, transfers, and financial comparisons.',
+      'Combined **LangGraph.js** stateful routing, **GPT-4o-mini**, and the **Vercel AI SDK** to stream structured tool outputs directly into live interactive React banking widgets.',
+      'Demonstrated real-time contextual UI generation for a major **enterprise banking client**, advancing digital advisory prototyping.',
+    ],
     link: 'https://res.cloudinary.com/dslghpuru/video/upload/v1745353337/eygenui_hv5rv9.mov',
     video:
       'https://drive.google.com/file/d/1PrIoQKUO4N8YIwn-y2EsHkNyfvm8xgDG/view?usp=drive_link',
@@ -182,22 +326,22 @@ export const PROJECTS: Project[] = [
   {
     name: 'AI Monopoly Arena',
     description:
-      'A game where you play Monopoly against leading LLMs from OpenAI, Anthropic, and Gemini - trading, negotiating, and strategizing against models in real time.',
+      'Interactive multi-LLM negotiation arena where OpenAI, Anthropic, and Gemini trade, bluff, and strategize head-to-head in real time.',
+    headlineMetrics: [
+      { value: '3 Models', label: 'GPT · Claude · Gemini' },
+      { value: 'Real-Time', label: 'Live Trades' },
+      { value: 'Interactive', label: 'Play vs LLMs' },
+    ],
+    bullets: [
+      'Static LLM benchmarks rarely show how frontier models reason, bluff, and negotiate over long multi-turn adversarial horizons.',
+      'Built a playable Monopoly arena with structured tool-call trade negotiations and real-time turn orchestration across **OpenAI, Anthropic, and Gemini**.',
+      'Created an interactive **multi-model agent evaluation sandbox** exposing emergent bargaining strategies and state management.',
+    ],
     link: 'https://res.cloudinary.com/dslghpuru/video/upload/v1745353572/mono_zg8pzk.mov',
     video:
       'https://drive.google.com/file/d/1EHut11qbjjMfP9NFr_PehOyNb5ul_bfK/view?usp=drive_link',
     id: 'project-monopoly',
     techStack: ['JavaScript', 'OpenAI', 'Anthropic', 'Gemini'],
-  },
-  {
-    name: 'ETF AI',
-    description:
-      'An AI-powered financial platform for ETF data analysis, processing 10K+ daily queries with 95% accuracy. Supports real-time data visualization and handles complex financial insights through natural language, streamlining investment decision-making.',
-    link: 'https://prod.quantie.com/',
-    video:
-      'https://drive.google.com/file/d/1m6AdQYB-GxmgYwFx4Fp04wxOTGIfVmyP/view?usp=drive_link',
-    id: 'project-etfai',
-    techStack: ['React', 'Snowflake', 'OpenAI', 'Docker'],
   },
 ]
 
@@ -253,13 +397,18 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     location: 'San Francisco, CA',
     link: 'https://www.databricks.com/',
     logo: '/logos/databricks.svg',
+    highlights: [
+      { value: '165%', label: 'Consumption Quota', color: 'emerald' },
+      { value: '140%', label: 'AL Quota', color: 'red' },
+      { value: '21+ F500s', label: 'Greenfield Territory', color: 'blue' },
+    ],
     accomplishments: [
-      'Own technical strategy for 21+ greenfield Fortune 500 retail, travel, hospitality, healthcare, and food-distribution accounts across two AEs - starting from zero footprint, driving consumption, and converting pre-discovery into committed multi-month POCs with locked migration plans.',
-      'Design end-to-end migration architectures off Snowflake, BigQuery, Domo, Power BI, and AS400 onto the Lakehouse, scoping CDC ingestion, vector search, and agent deployment patterns.',
-      'Ran a multi-day on-site executive discovery workshop with C-suite and VP-level technical leaders for a Fortune 500 retailer consolidating BI onto a single AI platform - mapping current architecture, framing value across AI/BI, Genie, and Agent Bricks, and locking a phased POC with mutual success criteria.',
-      'Built a flagship, re-skinnable agentic retail-operations demo on real streaming data (LLM customer agents feeding a multi-agent ops platform with human-in-the-loop approvals) plus a reusable Supervisor-agent reference architecture, cutting customer evaluation cycles from months to weeks.',
-      'Shipped customer-facing reference solutions - a markdown-optimization pricing agent, a restaurant-inventory ReAct agent, a Genie-powered text-to-SQL layer, and a browser-AI-agent app on Databricks Apps - that moved multiple accounts to POC commit.',
-      'Authored a team-wide Claude Code + MCP setup guide and an Obsidian-integrated SA knowledge system (20+ account dossiers, 30+ custom skills), adopted across the Solutions Engineering org as a best-practice template for AI-native field work.',
+      '**FY26 Quota Outperformance**: Achieved **165% of consumption quota** and **140% of AL quota** across **21+ greenfield Fortune 500** retail, travel, hospitality, healthcare, and food-distribution accounts with two AEs—building from zero footprint to committed multi-month POCs and production migrations.',
+      '**Migration Architecture**: Designed end-to-end Lakehouse migrations off **Snowflake, BigQuery, Domo, Power BI, and AS400**, scoping CDC ingestion, **Unity Catalog** governance, vector search, and production agent deployment patterns.',
+      '**Executive Discovery**: Led a multi-day on-site executive workshop with **C-suite and VP leaders** for a Fortune 500 retailer consolidating BI onto a single AI platform—framing value across **AI/BI, Genie, and Agent Bricks** and locking a phased POC with mutual success criteria.',
+      '**Flagship Agentic Demos**: Built a re-skinnable streaming retail-operations demo (Smallville-style LLM customer agents + multi-agent ops + human-in-the-loop) and a reusable **Supervisor-agent reference architecture**, cutting customer evaluation cycles from **months to weeks**.',
+      '**Customer-Facing Accelerators**: Shipped a markdown-optimization pricing agent, a restaurant-inventory ReAct agent, a **Genie** text-to-SQL layer, and **CODA** (4 browser coding agents on Databricks Apps), directly converting multiple greenfield accounts to POC commit.',
+      '**Org-Wide AI Enablement**: Authored a team-wide **Claude Code + MCP** guide and an Obsidian-integrated SA knowledge system (**20+ account dossiers, 30+ custom skills**), adopted across the Solutions Engineering org as a best-practice template.',
     ],
     id: 'work-databricks',
   },
@@ -271,12 +420,17 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     location: 'San Francisco, CA',
     link: 'https://www.ey.com/en_us/services/ai',
     logo: '/logos/ey.svg',
+    highlights: [
+      { value: '20% → 65%', label: 'AI Success Rate', color: 'emerald' },
+      { value: '$1.2M', label: 'GTC ’25 Funding', color: 'amber' },
+      { value: '-75%', label: 'Deploy Time', color: 'blue' },
+    ],
     accomplishments: [
-      'Led enterprise AI-platform strategy across 15 engineering teams; designed MLOps infrastructure (model registry, experiment tracking, feature stores, CI/CD) that raised AI project success rate from 20% to 65% and cut deployment time by 75%.',
-      'Architected a retrieval pipeline with semantic search (cosine similarity, TF-IDF, metadata filtering) on Qdrant across 200+ knowledge systems for a $10T AUM client - 90% query accuracy, resolution time from 45 min to 5 min, 10K+ daily queries with model distillation.',
-      'Engineered the EY Voice AI call-center platform (real-time speech-to-text, LLM ticket classification, agent-assist); reduced call resolution 45%, automated 75% of tickets; presented at NVIDIA GTC 2025 and secured $1.2M in funding.',
-      'Defined an AI-agent evaluation framework with LLM performance benchmarks and automated reliability testing; increased agent efficiency 80% and cut onboarding from 2 weeks to 24 hours.',
-      'Built an NER-based compliance-extraction system reducing manpower 90%, and generated 200K+ synthetic datasets for model fine-tuning and evaluation.',
+      '**Enterprise MLOps Transformation**: Led AI-platform strategy across **15 engineering teams**, architecting MLOps infrastructure (model registry, feature stores, CI/CD) that lifted AI project success rate from **20% to 65%** and cut deployment time by **75%**.',
+      '**$10T AUM Enterprise Search**: Architected a **Qdrant** hybrid retrieval pipeline (cosine similarity, TF-IDF, metadata filtering) across **200+ knowledge systems**—delivering **90% query accuracy**, cutting resolution time from **45 min to 5 min**, and serving **10K+ daily queries** with model distillation.',
+      '**EY Voice AI Contact Center**: Engineered the real-time speech-to-text + LLM call-center platform—cutting call resolution **45%**, automating **75% of tickets** across **1M+ monthly calls**, keynoting **NVIDIA GTC 2025**, and securing **$1.2M in funding**.',
+      '**Agent Eval Harness**: Defined an automated LLM benchmarking & reliability evaluation framework that boosted agent efficiency **80%** and cut onboarding from **2 weeks to 24 hours**.',
+      '**Compliance Automation**: Built an NER-based compliance-extraction pipeline reducing manual effort **90%** and generated **200K+ synthetic datasets** for fine-tuning and evaluation.',
     ],
     id: 'work-ey-senior',
   },
@@ -288,11 +442,16 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     location: 'San Francisco, CA',
     link: 'https://www.ey.com/en_us/services/ai',
     logo: '/logos/ey.svg',
+    highlights: [
+      { value: 'NPS 20 → 75', label: 'Platform Adoption', color: 'emerald' },
+      { value: '$3M', label: 'Investment Won', color: 'amber' },
+      { value: '+40%', label: 'ML Velocity', color: 'blue' },
+    ],
     accomplishments: [
-      'Architected a semantic search system on Qdrant (cosine-similarity scoring, TF-IDF ranking, metadata filtering) with embedding pipelines for document chunking, indexing, and retrieval across 200+ enterprise systems.',
-      'Developed an AI agent framework with tool-use for banking clients - ReAct-style reasoning loops, LLM-output evaluation harnesses, and onboarding automation that cut agent setup from 2 weeks to 24 hours.',
-      'Built platform telemetry dashboards tracking model performance, API latency, retrieval accuracy, and agent success across 200+ hours of analysis; drove platform NPS from 20 to 75 and secured $3M in additional investment.',
-      'Managed 15 engineers across 3 locations and optimized ML-pipeline velocity by 40% using JIRA/Confluence under a SAFe Agile methodology.',
+      '**Semantic Search at Scale**: Architected a **Qdrant** semantic retrieval platform (cosine-similarity scoring, TF-IDF ranking, metadata filtering) indexing documents across **200+ enterprise systems**.',
+      '**Banking Agent Framework**: Built a ReAct tool-use agent framework with automated evaluation harnesses for banking clients, slashing agent onboarding from **2 weeks to 24 hours**.',
+      '**Telemetry & Executive Buy-In**: Built platform observability dashboards tracking latency, retrieval accuracy, and agent success across **200+ hours of analysis**—driving platform NPS from **20 to 75** and securing **$3M in additional investment**.',
+      '**Global Engineering Leadership**: Managed **15 engineers across 3 locations**, improving ML-pipeline delivery velocity by **40%** under SAFe Agile.',
     ],
     id: 'work-ey-platform',
   },
@@ -303,10 +462,15 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     end: 'July 2025',
     location: 'San Francisco, CA',
     link: 'https://trybytes.ai/',
+    highlights: [
+      { value: '5 F500s', label: 'EYLAR Deployed', color: 'blue' },
+      { value: '-60% Lat', label: '+35% Accuracy', color: 'emerald' },
+      { value: '10K+/day', label: '95% SQL Acc.', color: 'amber' },
+    ],
     accomplishments: [
-      'Built EYLAR, an on-premise RAG platform with zero-trust architecture - multi-format document parsing, chunking, embedding, and vector retrieval with transparent citations - deployed across 5 Fortune 500 companies with 60% latency reduction and 35% accuracy improvement.',
-      'Developed Bottega AI, a restaurant voice agent on a ReAct architecture with tool-use for menu querying, ordering, and upselling: 40% faster order processing and 25% upselling increase.',
-      'Architected Talk2Data, a natural-language Text-to-SQL analytics platform for an ETF firm (query parsing, schema inference, SQL generation, visualization) processing 10K+ daily queries at 95% accuracy.',
+      '**EYLAR Zero-Trust RAG**: Built an on-premise enterprise RAG platform with multi-format parsing and inline citations—deployed across **5 Fortune 500 companies** with **60% lower latency** and **35% higher accuracy**.',
+      '**BottegaAI Voice Agent**: Shipped a multilingual (**50+ languages**) ReAct phone-ordering agent with POS/Stripe integration, achieving **40% faster order processing** and **25% higher upselling**.',
+      '**Talk2Data ETF Analytics**: Architected a natural-language Text-to-SQL platform for an ETF firm processing **10K+ daily queries** at **95% accuracy**.',
     ],
     id: 'work-startup',
   },
@@ -319,7 +483,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     link: 'https://www.ey.com/en_us/services/consulting/financial-services-risk-management',
     logo: '/logos/ey.svg',
     accomplishments: [
-      'Built data pipelines and process workflows for a CECL credit-risk framework with 30+ stakeholders; developed 6 workflows with risk controls that reduced implementation time by 30% and achieved 100% compliance.',
+      '**CECL Credit-Risk Workflows**: Built data pipelines and **6 risk-controlled workflows** with **30+ stakeholders**, cutting implementation time by **30%** and achieving **100% regulatory compliance**.',
     ],
     id: 'work-ey-intern',
   },
@@ -332,7 +496,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     link: 'https://gsm.ucdavis.edu/',
     logo: '/logos/ucdavis.svg',
     accomplishments: [
-      'Led a 10-person team developing an NLP classification model with BERT fine-tuning; designed annotation guidelines, built labeled datasets, and ran A/B testing that improved accuracy 15% and labeling consistency 25%.',
+      '**BERT NLP Classification**: Led a **10-person team** fine-tuning BERT classification models with structured annotation guidelines and A/B tests, lifting accuracy by **15%** and labeling consistency by **25%**.',
     ],
     id: 'work-gsm',
   },
@@ -552,11 +716,11 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const AWARDS: Award[] = [
   {
-    name: 'EY Wealth Asset Management Hackathon Winner',
+    name: 'EY Wealth Asset Management Hackathon',
     issuer: 'Ernst and Young LLP',
     date: 'February 2025',
     description:
-      'Developed a multi-agent platform automating wealth-management workflows; won the $50K prize',
+      'Developed a multi-agent platform automating wealth-management workflows',
     id: 'award1',
   },
   {
@@ -586,14 +750,6 @@ export const RECOGNITION: Recognition[] = [
     id: 'rec1',
   },
   {
-    title: 'EY Wealth Asset Management Hackathon Winner',
-    issuer: 'Ernst and Young LLP',
-    date: 'February 2025',
-    description:
-      'Built a multi-agent platform automating wealth-management workflows; won the $50K prize.',
-    id: 'rec2',
-  },
-  {
     title: "Dean's Scholar & March Fund Award",
     issuer: 'University of California, Davis',
     date: '2020-2022',
@@ -605,7 +761,7 @@ export const RECOGNITION: Recognition[] = [
 
 export const EMAIL = 'thockchomkabeer@gmail.com'
 
-export const LAST_UPDATED = '2026-08-07'
+export const LAST_UPDATED = '2026-12-02'
 
 // Resume-tab PDF: self-hosted download + Google Drive preview.
 export const RESUME_PDF_DOWNLOAD = '/Kabeer_Thockchom_Resume.pdf'
@@ -619,13 +775,16 @@ export const RESUME_PDF_PREVIEW =
  */
 export function buildKnowledgeBase(): string {
   const experience = WORK_EXPERIENCE.map((job) => {
-    const bullets = job.accomplishments.map((a) => `  - ${a}`).join('\n')
+    const bullets = job.accomplishments
+      .map((a) => `  - ${a.replace(/\*\*/g, '')}`)
+      .join('\n')
     return `${job.title} at ${job.company} (${job.start} - ${job.end}, ${job.location}):\n${bullets}`
   }).join('\n\n')
 
   const projects = PROJECTS.map((p) => {
     const gh = p.githubUrl ? ` [GitHub: ${p.githubUrl}]` : ''
-    return `- ${p.name}: ${p.description} Tech: ${p.techStack.join(', ')}.${gh}`
+    const detail = p.bullets.join(' ').replace(/\*\*/g, '')
+    return `- ${p.name}: ${detail} Tech: ${p.techStack.join(', ')}.${gh}`
   }).join('\n')
 
   const education = EDUCATION.map((e) => {
@@ -650,7 +809,7 @@ export function buildKnowledgeBase(): string {
   ).join('\n')
 
   return `About Kabeer Singh Thockchom:
-Kabeer is part of the Field Engineering team at Databricks (Retail, Travel & Hospitality), based in San Francisco, CA. He has 4+ years of customer-facing AI experience and currently drives greenfield account strategy across 21+ Fortune 500 retail, travel, and hospitality accounts on the Databricks Lakehouse - running technical discovery with C-suite buyers, architecting migrations off Snowflake / BigQuery / Domo / Power BI / AS400, and shipping customer-facing demos and reusable reference assets. He is a hands-on builder of multi-agent platforms, LLM-powered demos, and RAG architectures shipped to 10+ Fortune 500 customers. He was a featured speaker at NVIDIA GTC 2025 and an EY hackathon winner. Contact: ${EMAIL}.
+Kabeer is part of the Field Engineering team at Databricks (Retail, Travel & Hospitality), based in San Francisco, CA. In FY26 he achieved 165% of consumption quota and 140% of AL quota. He has 4+ years of customer-facing AI experience and drives greenfield account strategy across 21+ Fortune 500 retail, travel, and hospitality accounts on the Databricks Lakehouse - running technical discovery with C-suite buyers, architecting migrations off Snowflake / BigQuery / Domo / Power BI / AS400, and shipping customer-facing demos and reusable reference assets. He is a hands-on builder of multi-agent platforms, LLM-powered demos, and RAG architectures shipped to 10+ Fortune 500 customers and was a featured speaker at NVIDIA GTC 2025. Contact: ${EMAIL}.
 
 Work Experience:
 ${experience}

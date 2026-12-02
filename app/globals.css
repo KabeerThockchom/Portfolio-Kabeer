@@ -2,6 +2,30 @@
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'KenneyPixel';
+  src: url('/game/fonts/KenneyPixel.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KenneyPixelSquare';
+  src: url('/game/fonts/KenneyPixelSquare.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KenneyMiniSquare';
+  src: url('/game/fonts/KenneyMiniSquare.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --font-pixel: 'KenneyPixel', monospace;
+  --font-pixel-square: 'KenneyPixelSquare', monospace;
+  --font-pixel-mini: 'KenneyMiniSquare', monospace;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

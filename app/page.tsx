@@ -32,9 +32,11 @@ import {
   EDUCATION,
   SKILLS,
   RECOGNITION,
+  IMPACT_HEADLINE_METRICS,
   RESUME_PDF_DOWNLOAD,
   RESUME_PDF_PREVIEW,
 } from './data'
+import { RichText, WORK_PILL_STYLES } from '@/components/ui/rich-text'
 
 type TabType =
   | 'about'
@@ -291,22 +293,42 @@ export default function Personal() {
                 </motion.p>
 
                 <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
-                  I&apos;m part of the Field Engineering team
-                  at Databricks, covering greenfield Fortune 500 retail, travel,
-                  and hospitality accounts. I run technical discovery with
-                  C-suite buyers, architect end-to-end migrations off Snowflake,
-                  BigQuery, Domo, Power BI, and AS400, and ship customer-facing
-                  demos and reusable reference assets that move accounts from
-                  pre-discovery to committed POC in weeks.
+                  I&apos;m part of the <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Field Engineering</strong> team
+                  at <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Databricks</strong>, covering{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">21+ greenfield Fortune 500</strong> retail, travel,
+                  and hospitality accounts. This fiscal year I&apos;ve achieved{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">165% of consumption quota</strong> and{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">140% of AL quota</strong>{' '}
+                  by running C-suite discovery, architecting migrations off Snowflake, BigQuery, Domo, Power BI, and AS400, and shipping customer-facing
+                  demos that convert pre-discovery into committed POCs in weeks.
                 </p>
 
                 <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
                   I&apos;m a hands-on builder of multi-agent platforms,
-                  LLM-powered demos, and RAG architectures that have shipped to
-                  10+ Fortune 500 customers - blending AI platform engineering,
-                  startup founding, and stage presence (NVIDIA GTC 2025 speaker,
-                  hackathon winner).
+                  LLM-powered demos, and RAG architectures shipped to{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">10+ Fortune 500 customers</strong> — blending AI platform engineering,
+                  startup founding, and stage presence (<strong className="font-semibold text-zinc-900 dark:text-zinc-100">NVIDIA GTC 2025 speaker</strong>).
                 </p>
+
+                {/* Clean Monochrome Impact Strip */}
+                <div className="my-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  {IMPACT_HEADLINE_METRICS.map((m) => (
+                    <div
+                      key={m.label}
+                      className="rounded-xl border border-zinc-200/80 bg-white/75 p-3 dark:border-zinc-800/90 dark:bg-zinc-900/60"
+                    >
+                      <div className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-200">
+                        {m.label}
+                      </div>
+                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        {m.sublabel}
+                      </div>
+                    </div>
+                  ))}
+                </div>
 
                 <div className="mt-4">
                   <h4 className="mb-2 flex items-center text-sm font-medium">
@@ -358,29 +380,39 @@ export default function Personal() {
         {/* Projects Tab */}
         {activeTab === 'projects' && (
           <div className="h-full overflow-auto pt-1 pr-1 pb-1">
-            <h3 className="mb-3 text-lg font-medium">Selected Projects</h3>
+            <h3 className="mb-3 text-lg font-medium text-zinc-900 dark:text-zinc-100">
+              Selected Projects
+            </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {PROJECTS.map((project) => (
-                <div key={project.name} className="space-y-1">
-                  <div className="relative rounded-lg bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950/40 dark:ring-zinc-800/50">
+                <div
+                  key={project.name}
+                  className="flex flex-col rounded-xl border border-zinc-200/80 bg-white/90 p-3 dark:border-zinc-800/90 dark:bg-zinc-950/85"
+                >
+                  <div className="relative rounded-lg bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-900/40 dark:ring-zinc-800/50">
                     {project.video ? (
                       <ProjectVideo src={project.video} />
                     ) : (
-                      <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-900 dark:to-zinc-800">
-                        <CodeIcon className="h-8 w-8 text-zinc-400 dark:text-zinc-600" />
+                      <div className="flex aspect-video w-full flex-col items-center justify-center gap-1.5 rounded-xl bg-zinc-100/90 p-4 text-center dark:bg-zinc-900/90">
+                        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                          {project.headlineMetrics[0]?.value} · {project.headlineMetrics[0]?.label}
+                        </span>
+                        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                          {project.headlineMetrics[1]?.value} · {project.headlineMetrics[2]?.value}
+                        </span>
                       </div>
                     )}
                   </div>
-                  <div className="px-1">
-                    <div className="flex items-center gap-2">
+
+                  <div className="mt-2.5 flex flex-1 flex-col px-0.5">
+                    <div className="flex items-start justify-between gap-2">
                       <a
-                        className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-[450] text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                        className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                         href={project.link}
                         target="_blank"
                       >
                         {project.name}
-                        <ExternalLinkIcon className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        <span className="absolute bottom-0.5 left-0 block h-[1.5px] w-full max-w-0 bg-blue-700 transition-all duration-200 group-hover:max-w-full dark:bg-blue-300"></span>
+                        <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                       {project.githubUrl && (
                         <a
@@ -393,6 +425,24 @@ export default function Personal() {
                         </a>
                       )}
                     </div>
+
+                    {/* Clean Monochrome Key Metrics */}
+                    <div className="mt-2 grid grid-cols-3 gap-1.5">
+                      {project.headlineMetrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-lg border border-zinc-200/80 bg-zinc-50/70 px-1.5 py-1 text-center dark:border-zinc-800 dark:bg-zinc-900/60"
+                        >
+                          <div className="text-[11px] font-bold text-zinc-900 dark:text-zinc-100">
+                            {m.value}
+                          </div>
+                          <div className="truncate text-[9.5px] text-zinc-500 dark:text-zinc-400">
+                            {m.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
                     <MorphingDialog
                       transition={{
                         type: 'spring',
@@ -400,12 +450,22 @@ export default function Personal() {
                         duration: 0.3,
                       }}
                     >
-                      <MorphingDialogTrigger>
-                        <p className="cursor-pointer text-sm text-zinc-600 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200">
-                          {project.description.length > 150
-                            ? `${project.description.substring(0, 150)}...`
-                            : project.description}
-                        </p>
+                      <MorphingDialogTrigger className="mt-2.5 text-left">
+                        <ul className="cursor-pointer space-y-1.5 text-xs text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">
+                          {project.bullets.slice(1).map((b, i) => (
+                            <li key={i} className="flex items-start gap-1.5">
+                              <span className="mt-1 text-[10px] text-zinc-400">
+                                •
+                              </span>
+                              <span className="line-clamp-2 leading-relaxed">
+                                <RichText text={b} />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                        <span className="mt-1 inline-block text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          Read more →
+                        </span>
                       </MorphingDialogTrigger>
                       <MorphingDialogContainer>
                         <MorphingDialogContent className="relative max-w-2xl rounded-2xl bg-white p-6 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
@@ -413,9 +473,16 @@ export default function Personal() {
                             <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                               {project.name}
                             </h3>
-                            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                              {project.description}
-                            </p>
+                            <ul className="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                              {project.bullets.map((b, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
+                                  <span>
+                                    <RichText text={b} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
                             <div>
                               <h4 className="mb-2 text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                                 Tech Stack
@@ -437,21 +504,7 @@ export default function Personal() {
                               className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
                             >
                               View Project
-                              <svg
-                                width="15"
-                                height="15"
-                                viewBox="0 0 15 15"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-3 w-3"
-                              >
-                                <path
-                                  d="M3.64645 11.3536C3.45118 11.1583 3.45118 10.8417 3.64645 10.6465L10.2929 4L6 4C5.72386 4 5.5 3.77614 5.5 3.5C5.5 3.22386 5.72386 3 6 3L11.5 3C11.6326 3 11.7598 3.05268 11.8536 3.14645C11.9473 3.24022 12 3.36739 12 3.5L12 9.00001C12 9.27615 11.7761 9.50001 11.5 9.50001C11.2239 9.50001 11 9.27615 11 9.00001V4.70711L4.35355 11.3536C4.15829 11.5488 3.84171 11.5488 3.64645 11.3536Z"
-                                  fill="currentColor"
-                                  fillRule="evenodd"
-                                  clipRule="evenodd"
-                                ></path>
-                              </svg>
+                              <ExternalLinkIcon className="h-3.5 w-3.5" />
                             </a>
                           </div>
                         </MorphingDialogContent>
@@ -470,7 +523,8 @@ export default function Personal() {
                         </MorphingDialogClose>
                       </MorphingDialogContainer>
                     </MorphingDialog>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {project.techStack.map((tech, index) => (
                         <span
                           key={index}
@@ -541,14 +595,28 @@ export default function Personal() {
                         </div>
                       </div>
 
-                      <ul className="mt-1 space-y-0.5 text-xs">
+                      {job.highlights && job.highlights.length > 0 && (
+                        <div className="mt-2 mb-2 flex flex-wrap gap-1.5">
+                          {job.highlights.map((h) => (
+                            <span
+                              key={h.label}
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${WORK_PILL_STYLES[h.color]}`}
+                            >
+                              <strong className="font-extrabold">{h.value}</strong>
+                              <span>{h.label}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <ul className="mt-1 space-y-1.5 text-xs">
                         {job.accomplishments.map((accomplishment, index) => (
                           <li key={index} className="flex items-start">
-                            <span className="mt-1 mr-2 text-xs text-zinc-400">
+                            <span className="mt-1 mr-2 text-xs text-emerald-500">
                               •
                             </span>
-                            <span className="text-zinc-700 dark:text-zinc-300">
-                              {accomplishment}
+                            <span className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                              <RichText text={accomplishment} />
                             </span>
                           </li>
                         ))}

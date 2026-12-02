@@ -2,7 +2,7 @@
 import { TextEffect } from '@/components/ui/text-effect'
 import Link from 'next/link'
 import Image from 'next/image'
-import { GithubIcon, LinkedinIcon } from 'lucide-react'
+import { Gamepad2Icon, GithubIcon, LinkedinIcon } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
 import type { SpotifyState } from '@/lib/spotify'
@@ -239,6 +239,13 @@ export function Header() {
               </a>
             </div>
             <HeaderSpotifyWidget track={track} />
+            <Link
+              href="/world"
+              className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-white/90 px-3.5 py-2 text-xs font-semibold text-blue-700 shadow-sm backdrop-blur-sm transition hover:bg-blue-50 dark:border-blue-800 dark:bg-zinc-900/90 dark:text-blue-300 dark:hover:bg-zinc-800"
+            >
+              <Gamepad2Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              Interactive World
+            </Link>
           </div>
         </div>
       </div>
@@ -297,6 +304,22 @@ export function Header() {
             </div>
           </div>
         </div>
+        <Link
+          href="/world"
+          className="group inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 bg-white/85 px-4 py-2.5 text-zinc-900 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 dark:border-zinc-700 dark:bg-zinc-900/85 dark:text-zinc-100 dark:hover:border-blue-600 dark:hover:bg-blue-950/40"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs transition-transform group-hover:rotate-6">
+            <Gamepad2Icon className="h-5 w-5" />
+          </span>
+          <div className="flex flex-col text-left">
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              Interactive World
+            </span>
+            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Explore projects &amp; demos in 3D
+            </span>
+          </div>
+        </Link>
       </div>
     </header>
   )
