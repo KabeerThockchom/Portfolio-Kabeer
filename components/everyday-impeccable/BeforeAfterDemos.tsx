@@ -970,60 +970,36 @@ export function BeforeAfterDemos() {
         </div>
       </div>
 
-      {/* Scenario Context Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-              {scenario.shortTitle}
-            </span>
-            {scenario.skills.map((sk) => (
-              <span
-                key={sk}
-                className="rounded-full bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700 ring-1 ring-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:ring-blue-800/50"
-              >
-                {sk}
-              </span>
-            ))}
-          </div>
-          <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
-            <strong className="font-medium text-zinc-800 dark:text-zinc-200">
-              Try it:
-            </strong>{' '}
-            {scenario.tryThis}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
-          <div className="text-right">
-            <div className="text-[10px] text-zinc-500 uppercase">
-              Norman Score
-            </div>
-            <div>
-              <span className="text-red-600 dark:text-red-400">
-                {scenario.beforeScore}
-              </span>
-              <span className="mx-1 text-zinc-400">→</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                {scenario.afterScore}
-              </span>
-            </div>
-          </div>
-          <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
-          <div className="text-right">
-            <div className="text-[10px] text-zinc-500 uppercase">
-              Detector Issues
-            </div>
-            <div>
-              <span className="text-red-600 dark:text-red-400">
-                {scenario.beforeViolations}
-              </span>
-              <span className="mx-1 text-zinc-400">→</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                {scenario.afterViolations}
-              </span>
-            </div>
-          </div>
+      {/* Compact Prompt + Score Line */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <p className="min-w-0 flex-1">
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            Try it:
+          </span>{' '}
+          {scenario.tryThis}
+        </p>
+        <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums">
+          <span>
+            Norman{' '}
+            <span className="text-red-600 dark:text-red-400">
+              {scenario.beforeScore}
+            </span>{' '}
+            →{' '}
+            <strong className="text-emerald-600 dark:text-emerald-400">
+              {scenario.afterScore}
+            </strong>
+          </span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>
+            Issues{' '}
+            <span className="text-red-600 dark:text-red-400">
+              {scenario.beforeViolations}
+            </span>{' '}
+            →{' '}
+            <strong className="text-emerald-600 dark:text-emerald-400">
+              {scenario.afterViolations}
+            </strong>
+          </span>
         </div>
       </div>
 
@@ -1034,13 +1010,12 @@ export function BeforeAfterDemos() {
         }`}
       >
         {(viewMode === 'before' || viewMode === 'split') && (
-          <div className="flex flex-col rounded-xl border border-red-200/80 bg-red-50/30 p-3.5 dark:border-red-900/40 dark:bg-red-950/15">
+          <div className="flex flex-col rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-700 dark:text-red-300">
-                <span className="h-2 w-2 rounded-full bg-red-500" />
+              <span className="text-xs font-semibold text-red-700 dark:text-red-400">
                 Before · AI Slop &amp; Norman Doors
               </span>
-              <span className="rounded-full bg-red-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-red-700 dark:bg-red-950/60 dark:text-red-300">
+              <span className="font-mono text-[10px] text-zinc-500">
                 {scenario.beforeViolations} violations
               </span>
             </div>
@@ -1049,14 +1024,13 @@ export function BeforeAfterDemos() {
         )}
 
         {(viewMode === 'after' || viewMode === 'split') && (
-          <div className="flex flex-col rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/15">
+          <div className="flex flex-col rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                After · everyday-impeccable
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                After · {scenario.skills.join(' ')}
               </span>
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                0 violations · {scenario.afterScore}
+              <span className="font-mono text-[10px] text-zinc-500">
+                0 violations
               </span>
             </div>
             <div className="flex-1">{pair.after}</div>
@@ -1064,20 +1038,18 @@ export function BeforeAfterDemos() {
         )}
       </div>
 
-      {/* What Improved Breakdown */}
-      <div className="rounded-xl border border-zinc-200/80 bg-white p-3.5 dark:border-zinc-800 dark:bg-zinc-950/80">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+      {/* Concise Takeaway Strip */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-200/70 pt-3 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+        <span className="inline-flex items-center gap-1 font-medium text-zinc-900 dark:text-zinc-100">
           <LayersIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-          Why this feels calmer and works on the first try
-        </div>
-        <ul className="grid grid-cols-1 gap-1.5 text-xs text-zinc-600 sm:grid-cols-2 dark:text-zinc-400">
-          {scenario.whatChanged.map((item) => (
-            <li key={item} className="flex items-start gap-2">
-              <CheckCircle2Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+          Key fixes:
+        </span>
+        {scenario.whatChanged.slice(0, 2).map((item) => (
+          <span key={item} className="inline-flex items-center gap-1">
+            <CheckCircle2Icon className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            {item}
+          </span>
+        ))}
       </div>
     </div>
   )

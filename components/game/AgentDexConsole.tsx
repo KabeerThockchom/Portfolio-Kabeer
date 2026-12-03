@@ -18,13 +18,12 @@ import {
   XIcon,
 } from 'lucide-react'
 import {
-  IMPACT_HEADLINE_METRICS,
   PROJECTS,
   RECOGNITION,
   RESUME_PDF_DOWNLOAD,
   WORK_EXPERIENCE,
 } from '@/app/data'
-import { RichText, WORK_PILL_STYLES } from '@/components/ui/rich-text'
+import { RichText } from '@/components/ui/rich-text'
 import { PROJECT_BRIEFS, PUBLIC_GITHUB_REPOS } from '@/lib/game/projectBriefs'
 import { soundEngine } from '@/lib/game/sound'
 import type { DsTab, FeedEvent } from '@/lib/game/types'
@@ -238,27 +237,27 @@ export function AgentDexConsole({
                 )}
               </div>
 
-              {/* Clean Monochrome KPI Tiles */}
+              {/* Single Compact Metric Line */}
               {selectedBrief && selectedBrief.metrics.length > 0 && (
-                <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-                  {selectedBrief.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-lg border border-zinc-200/80 bg-white px-2 py-1.5 text-center dark:border-zinc-800 dark:bg-zinc-950"
-                    >
-                      <div className="text-xs font-bold text-zinc-900 dark:text-white">
-                        {m.value}
-                      </div>
-                      <div className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
-                        {m.label}
-                      </div>
-                    </div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                  {selectedBrief.metrics.map((m, idx) => (
+                    <span key={m.label} className="inline-flex items-center gap-2">
+                      <span>
+                        {m.value}{' '}
+                        <span className="font-sans font-normal text-zinc-500 dark:text-zinc-400">
+                          {m.label}
+                        </span>
+                      </span>
+                      {idx < selectedBrief.metrics.length - 1 && (
+                        <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                      )}
+                    </span>
                   ))}
                 </div>
               )}
 
-              {/* Natural STAR-Structured Bullets with Bold Numbers */}
-              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {/* Concise Bullets */}
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
                 {(selectedBrief?.bullets ?? selectedProject.bullets).map(
                   (bullet, i) => (
                     <li key={i} className="flex items-start gap-2">
@@ -271,18 +270,12 @@ export function AgentDexConsole({
                 )}
               </ul>
 
-              {selectedBrief?.readmeNote && (
-                <p className="mt-2 text-[10px] text-zinc-500 dark:text-zinc-400">
-                  {selectedBrief.readmeNote}
-                </p>
-              )}
-
-              {/* Clean Tech Stack Pills */}
+              {/* Top 4 Tech Stack Pills */}
               <div className="mt-2.5 flex flex-wrap gap-1">
-                {selectedProject.techStack.map((tech) => (
+                {selectedProject.techStack.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700 ring-1 ring-blue-200/60 dark:bg-blue-950/35 dark:text-blue-300 dark:ring-blue-800/50"
+                    className="rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
                   >
                     {tech}
                   </span>
@@ -730,26 +723,6 @@ export function AgentDexConsole({
                 </div>
               </div>
 
-              {/* Clean Monochrome Impact Grid */}
-              <div className="mt-3 grid grid-cols-2 gap-1.5">
-                {IMPACT_HEADLINE_METRICS.map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-lg border border-zinc-200/80 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950"
-                  >
-                    <div className="text-sm font-bold text-zinc-900 dark:text-white">
-                      {m.value}
-                    </div>
-                    <div className="text-[11px] font-medium text-zinc-700 dark:text-zinc-200">
-                      {m.label}
-                    </div>
-                    <div className="text-[9.5px] text-zinc-500 dark:text-zinc-400">
-                      {m.sublabel}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <a
                   href={RESUME_PDF_DOWNLOAD}
@@ -833,18 +806,6 @@ export function AgentDexConsole({
                         </div>
                       </div>
                     </div>
-                    {w.highlights && (
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        {w.highlights.map((h) => (
-                          <span
-                            key={h.label}
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${WORK_PILL_STYLES[h.color]}`}
-                          >
-                            {h.value} {h.label}
-                          </span>
-                        ))}
-                      </div>
-                    )}
                     <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                       <RichText text={w.accomplishments[0]} />
                     </p>

@@ -37,11 +37,10 @@ import {
   EDUCATION,
   SKILLS,
   RECOGNITION,
-  IMPACT_HEADLINE_METRICS,
   RESUME_PDF_DOWNLOAD,
   RESUME_PDF_PREVIEW,
 } from './data'
-import { RichText, WORK_PILL_STYLES } from '@/components/ui/rich-text'
+import { RichText } from '@/components/ui/rich-text'
 
 type TabType =
   | 'about'
@@ -274,109 +273,105 @@ export default function Personal() {
 
       {/* Tab Content */}
       <motion.div
-        className="flex-1 overflow-hidden rounded-lg bg-zinc-50/40 p-2 ring-1 ring-zinc-200/50 ring-inset sm:p-3 dark:bg-zinc-950/40 dark:ring-zinc-800/50"
+        className="flex-1 overflow-hidden rounded-xl bg-white/88 p-4 ring-1 ring-zinc-200/70 backdrop-blur-md sm:p-6 dark:bg-zinc-950/88 dark:ring-zinc-800/70"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
         style={{ height: 'calc(100vh - 160px)' }}
       >
         {/* About Tab */}
         {activeTab === 'about' && (
-          <div className="h-full overflow-auto pt-1 pr-1 pb-1">
-            <div>
-              <div className="w-full">
-                <h3 className="mb-2 text-base font-medium">About Me</h3>
-
-                <motion.p
-                  className="mb-3 border-l-2 border-zinc-300 pl-3 text-sm text-zinc-600 italic dark:border-zinc-700 dark:text-zinc-400"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  My mission is to bridge the gap between cutting-edge AI
+          <div className="h-full overflow-auto pr-1">
+            <div className="mx-auto max-w-3xl space-y-6 py-2">
+              <div className="space-y-3">
+                <h3 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                  About
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-700 italic dark:text-zinc-300">
+                  “My mission is to bridge the gap between cutting-edge AI
                   technology and practical business solutions, creating products
                   that not only showcase technical excellence but genuinely
-                  solve real-world problems.
-                </motion.p>
-
-                <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
-                  I&apos;m part of the <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Field Engineering</strong> team
-                  at <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Databricks</strong>, covering{' '}
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">21+ greenfield Fortune 500</strong> retail, travel,
-                  and hospitality accounts. This fiscal year I&apos;ve achieved{' '}
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">165% of consumption quota</strong> and{' '}
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">140% of AL quota</strong>{' '}
-                  by running C-suite discovery, architecting migrations off Snowflake, BigQuery, Domo, Power BI, and AS400, and shipping customer-facing
-                  demos that convert pre-discovery into committed POCs in weeks.
+                  solve real-world problems.”
                 </p>
-
-                <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
-                  I&apos;m a hands-on builder of multi-agent platforms,
-                  LLM-powered demos, and RAG architectures shipped to{' '}
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">10+ Fortune 500 customers</strong> — blending AI platform engineering,
-                  startup founding, and stage presence (<strong className="font-semibold text-zinc-900 dark:text-zinc-100">NVIDIA GTC 2025 speaker</strong>).
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  I&apos;m part of the{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    Field Engineering
+                  </strong>{' '}
+                  team at{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    Databricks
+                  </strong>
+                  , covering{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    21+ greenfield Fortune 500
+                  </strong>{' '}
+                  retail, travel, and hospitality accounts (achieving{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    165% of consumption quota
+                  </strong>{' '}
+                  and{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    140% of AL quota
+                  </strong>{' '}
+                  in FY26). I run C-suite discovery, architect Lakehouse
+                  migrations off Snowflake, BigQuery, Domo, Power BI, and AS400,
+                  and ship live multi-agent demos that convert pre-discovery
+                  into committed POCs in weeks.
                 </p>
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  Hands-on builder of multi-agent platforms, LLM demos, and RAG
+                  architectures shipped to{' '}
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    10+ Fortune 500 customers
+                  </strong>
+                  — blending AI platform engineering at EY, startup founding,
+                  and stage presence (
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    NVIDIA GTC 2025 speaker
+                  </strong>
+                  ).
+                </p>
+              </div>
 
-                {/* Clean Monochrome Impact Strip */}
-                <div className="my-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {IMPACT_HEADLINE_METRICS.map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-xl border border-zinc-200/80 bg-white/75 p-3 dark:border-zinc-800/90 dark:bg-zinc-900/60"
-                    >
-                      <div className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
-                        {m.value}
-                      </div>
-                      <div className="mt-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-200">
-                        {m.label}
-                      </div>
-                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                        {m.sublabel}
-                      </div>
-                    </div>
-                  ))}
+              {/* Passions & Interests */}
+              <div className="border-t border-zinc-200/70 pt-4 dark:border-zinc-800">
+                <h4 className="mb-2 flex items-center text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <HeartIcon className="mr-2 h-4 w-4 text-rose-500" />
+                  Passions &amp; Interests
+                </h4>
+
+                <div className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                  <p>
+                    Fascinated by the intersection of AI, business, and
+                    human-centered design.
+                  </p>
+                  <p>
+                    Outside of work, I&apos;m a dog lover, tea enthusiast, and
+                    avid hiker.
+                  </p>
+                  <p>
+                    I believe in building technology that enhances human
+                    capabilities rather than replacing them.
+                  </p>
                 </div>
 
-                <div className="mt-4">
-                  <h4 className="mb-2 flex items-center text-sm font-medium">
-                    <HeartIcon className="mr-2 h-4 w-4 text-rose-500" />
-                    Passions & Interests
-                  </h4>
-
-                  <div className="space-y-2">
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                      Fascinated by the intersection of AI, business, and
-                      human-centered design.
-                    </p>
-
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                      Outside of work, I&apos;m a dog lover, tea enthusiast, and
-                      avid hiker.
-                    </p>
-
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                      I believe in building technology that enhances human
-                      capabilities rather than replacing them.
-                    </p>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {[
-                      'AI/ML',
-                      'Economics',
-                      'Product Dev / Mgmt',
-                      'Dogs',
-                      'Tea',
-                      'Hiking',
-                      'Movies',
-                    ].map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    'AI/ML',
+                    'Economics',
+                    'Product Dev / Mgmt',
+                    'Dogs',
+                    'Tea',
+                    'Hiking',
+                    'Movies',
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -385,81 +380,103 @@ export default function Personal() {
 
         {/* Projects Tab */}
         {activeTab === 'projects' && (
-          <div className="h-full overflow-auto pt-1 pr-1 pb-1">
-            <h3 className="mb-3 text-lg font-medium text-zinc-900 dark:text-zinc-100">
-              Selected Projects
-            </h3>
+          <div className="h-full overflow-auto pr-1">
+            <div className="mb-4 flex items-baseline justify-between">
+              <h3 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Selected Projects
+              </h3>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                {PROJECTS.length} projects · click Details for full architecture
+              </span>
+            </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {PROJECTS.map((project) => (
                 <div
-                  key={project.name}
-                  className="flex flex-col rounded-xl border border-zinc-200/80 bg-white/90 p-3 dark:border-zinc-800/90 dark:bg-zinc-950/85"
+                  key={project.id}
+                  className="flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-white p-4 shadow-2xs transition-colors hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-zinc-950/90 dark:hover:border-zinc-700"
                 >
-                  <div className="relative rounded-lg bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-900/40 dark:ring-zinc-800/50">
-                    {project.id === 'project-everyday-impeccable' ? (
-                      <EverydayImpeccableCardPreview
-                        onOpenLab={() => setShowImpeccableLab(true)}
-                      />
-                    ) : project.video ? (
-                      <ProjectVideo src={project.video} />
-                    ) : (
-                      <div className="flex aspect-video w-full flex-col items-center justify-center gap-1.5 rounded-xl bg-zinc-100/90 p-4 text-center dark:bg-zinc-900/90">
-                        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                          {project.headlineMetrics[0]?.value} · {project.headlineMetrics[0]?.label}
-                        </span>
-                        <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                          {project.headlineMetrics[1]?.value} · {project.headlineMetrics[2]?.value}
-                        </span>
+                  <div>
+                    {/* Media slot ONLY for real interactive preview or demo video */}
+                    {project.id === 'project-everyday-impeccable' && (
+                      <div className="mb-3">
+                        <EverydayImpeccableCardPreview
+                          onOpenLab={() => setShowImpeccableLab(true)}
+                        />
                       </div>
                     )}
-                  </div>
+                    {project.video && (
+                      <div className="mb-3 overflow-hidden rounded-lg ring-1 ring-zinc-200/60 dark:ring-zinc-800">
+                        <ProjectVideo src={project.video} />
+                      </div>
+                    )}
 
-                  <div className="mt-2.5 flex flex-1 flex-col px-0.5">
+                    {/* Title + GitHub */}
                     <div className="flex items-start justify-between gap-2">
                       {project.link.startsWith('/') ? (
                         <Link
-                          className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                          className="group inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
                           href={project.link}
                         >
                           {project.name}
-                          <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          <ExternalLinkIcon className="h-3 w-3 shrink-0 text-zinc-400 transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                         </Link>
                       ) : (
                         <a
-                          className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                          className="group inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
                           href={project.link}
                           target="_blank"
+                          rel="noreferrer"
                         >
                           {project.name}
-                          <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          <ExternalLinkIcon className="h-3 w-3 shrink-0 text-zinc-400 transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                         </a>
                       )}
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
+                          rel="noreferrer"
                           aria-label={`${project.name} on GitHub`}
-                          className="shrink-0 text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                          className="shrink-0 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                         >
-                          <GithubIcon className="h-3.5 w-3.5" />
+                          <GithubIcon className="h-4 w-4" />
                         </a>
                       )}
                     </div>
 
-                    {/* Clean Monochrome Key Metrics */}
-                    <div className="mt-2 grid grid-cols-3 gap-1.5">
-                      {project.headlineMetrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="rounded-lg border border-zinc-200/80 bg-zinc-50/70 px-1.5 py-1 text-center dark:border-zinc-800 dark:bg-zinc-900/60"
+                    {/* Single Compact Metric Line (no duplicated boxes) */}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                      {project.headlineMetrics.map((m, idx) => (
+                        <span key={m.label} className="inline-flex items-center gap-2">
+                          <span>
+                            {m.value}{' '}
+                            <span className="font-sans font-normal text-zinc-500 dark:text-zinc-400">
+                              {m.label}
+                            </span>
+                          </span>
+                          {idx < project.headlineMetrics.length - 1 && (
+                            <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Single Concise Description */}
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  {/* Quiet Footer: top 3 tags + Details modal */}
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-100 pt-2.5 dark:border-zinc-800/80">
+                    <div className="flex flex-wrap gap-1">
+                      {project.techStack.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400"
                         >
-                          <div className="text-[11px] font-bold text-zinc-900 dark:text-zinc-100">
-                            {m.value}
-                          </div>
-                          <div className="truncate text-[9.5px] text-zinc-500 dark:text-zinc-400">
-                            {m.label}
-                          </div>
-                        </div>
+                          {tech}
+                        </span>
                       ))}
                     </div>
 
@@ -470,22 +487,8 @@ export default function Personal() {
                         duration: 0.3,
                       }}
                     >
-                      <MorphingDialogTrigger className="mt-2.5 text-left">
-                        <ul className="cursor-pointer space-y-1.5 text-xs text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">
-                          {project.bullets.slice(1).map((b, i) => (
-                            <li key={i} className="flex items-start gap-1.5">
-                              <span className="mt-1 text-[10px] text-zinc-400">
-                                •
-                              </span>
-                              <span className="line-clamp-2 leading-relaxed">
-                                <RichText text={b} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                        <span className="mt-1 inline-block text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                          Read more →
-                        </span>
+                      <MorphingDialogTrigger className="shrink-0 text-xs font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                        Details →
                       </MorphingDialogTrigger>
                       <MorphingDialogContainer>
                         <MorphingDialogContent className="relative max-w-2xl rounded-2xl bg-white p-6 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
@@ -507,11 +510,11 @@ export default function Personal() {
                               <h4 className="mb-2 text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                                 Tech Stack
                               </h4>
-                              <div className="flex flex-wrap gap-2">
+                              <div className="flex flex-wrap gap-1.5">
                                 {project.techStack.map((tech, index) => (
                                   <span
                                     key={index}
-                                    className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 ring-1 ring-blue-200/50 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-800/50"
+                                    className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
                                   >
                                     {tech}
                                   </span>
@@ -526,7 +529,7 @@ export default function Personal() {
                                   className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
                                 >
                                   <SparklesIcon className="h-3.5 w-3.5" />
-                                  Try Interactive Before/After Lab
+                                  Try Interactive Lab
                                 </button>
                               )}
                               <a
@@ -535,7 +538,7 @@ export default function Personal() {
                                 className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
                               >
                                 {project.link.startsWith('/')
-                                  ? 'Open Full Showcase Page'
+                                  ? 'Open Full Showcase'
                                   : 'View Project'}
                                 <ExternalLinkIcon className="h-3.5 w-3.5" />
                               </a>
@@ -557,27 +560,6 @@ export default function Personal() {
                         </MorphingDialogClose>
                       </MorphingDialogContainer>
                     </MorphingDialog>
-
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {project.id === 'project-everyday-impeccable' && (
-                        <button
-                          type="button"
-                          onClick={() => setShowImpeccableLab(true)}
-                          className="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-2.5 py-0.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-                        >
-                          <SparklesIcon className="h-3 w-3" />
-                          Interactive Examples
-                        </button>
-                      )}
-                      {project.techStack.map((tech, index) => (
-                        <span
-                          key={index}
-                          className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-blue-200/50 dark:bg-blue-950/30 dark:text-blue-300 dark:ring-blue-800/50"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 </div>
               ))}
@@ -639,27 +621,11 @@ export default function Personal() {
                         </div>
                       </div>
 
-                      {job.highlights && job.highlights.length > 0 && (
-                        <div className="mt-2 mb-2 flex flex-wrap gap-1.5">
-                          {job.highlights.map((h) => (
-                            <span
-                              key={h.label}
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${WORK_PILL_STYLES[h.color]}`}
-                            >
-                              <strong className="font-extrabold">{h.value}</strong>
-                              <span>{h.label}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <ul className="mt-1 space-y-1.5 text-xs">
+                      <ul className="mt-2.5 space-y-1.5 text-xs">
                         {job.accomplishments.map((accomplishment, index) => (
-                          <li key={index} className="flex items-start">
-                            <span className="mt-1 mr-2 text-xs text-emerald-500">
-                              •
-                            </span>
-                            <span className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                          <li key={index} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                            <span className="leading-relaxed text-zinc-600 dark:text-zinc-300">
                               <RichText text={accomplishment} />
                             </span>
                           </li>

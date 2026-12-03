@@ -443,81 +443,31 @@ export function EverydayImpeccableLab({
       {/* Clean Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-700 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-700">
-              Apache 2.0 · Open Source
-            </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              Claude Code · Cursor · Codex
-            </span>
-          </div>
           <h2
-            className={`mt-1.5 font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${
+            className={`font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${
               compactHeader ? 'text-lg sm:text-xl' : 'text-2xl sm:text-3xl'
             }`}
           >
             everyday-impeccable
           </h2>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
-            Impeccable visual craft fused with Don Norman’s{' '}
-            <em>The Design of Everyday Things</em> —{' '}
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              27 design skills
-            </strong>
-            ,{' '}
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              8 psychology &amp; craft manuals
-            </strong>
-            , and a deterministic{' '}
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              16-rule Norman-Door + AI-Slop detector
-            </strong>
-            .
+            Impeccable visual craft + Don Norman’s{' '}
+            <em>The Design of Everyday Things</em> — 27 skills, 8 manuals, and a
+            16-rule Norman-Door + AI-Slop detector for Claude Code, Cursor &amp;
+            Codex.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href="https://github.com/KabeerThockchom/everyday-impeccable"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-          >
-            <GithubIcon className="h-3.5 w-3.5" />
-            View on GitHub
-            <ExternalLinkIcon className="h-3 w-3" />
-          </a>
-        </div>
-      </div>
-
-      {/* Three Levels of Processing Strip */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {[
-          {
-            level: '1. Visceral',
-            desc: 'First-glance calm, typography, 60-30-10 tinted neutrals & zero AI-slop tells.',
-          },
-          {
-            level: '2. Behavioral',
-            desc: 'Signifiers, natural mapping, constraints, <100 ms feedback & Undo over confirm().',
-          },
-          {
-            level: '3. Reflective',
-            desc: 'Coherent System Image, earned mastery moments & honest non-blaming trust.',
-          },
-        ].map((item) => (
-          <div
-            key={item.level}
-            className="rounded-xl border border-zinc-200/80 bg-zinc-50/75 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/55"
-          >
-            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-              {item.level}
-            </div>
-            <p className="mt-0.5 text-[11px] leading-snug text-zinc-600 dark:text-zinc-400">
-              {item.desc}
-            </p>
-          </div>
-        ))}
+        <a
+          href="https://github.com/KabeerThockchom/everyday-impeccable"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+        >
+          <GithubIcon className="h-3.5 w-3.5" />
+          GitHub
+          <ExternalLinkIcon className="h-3 w-3" />
+        </a>
       </div>
 
       {/* Primary Lab Tabs */}
