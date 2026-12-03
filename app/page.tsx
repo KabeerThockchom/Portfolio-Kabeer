@@ -13,7 +13,12 @@ import {
   ExternalLinkIcon,
   GithubIcon,
   AwardIcon,
+  SparklesIcon,
 } from 'lucide-react'
+import {
+  EverydayImpeccableCardPreview,
+  EverydayImpeccableModal,
+} from '@/components/everyday-impeccable/EverydayImpeccableLab'
 import {
   MorphingDialog,
   MorphingDialogTrigger,
@@ -165,6 +170,7 @@ export default function Personal() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [showImpeccableLab, setShowImpeccableLab] = useState(false)
 
   const handleSendMessage = async (messageText?: string) => {
     const textToSend = messageText || input.trim()
@@ -390,7 +396,11 @@ export default function Personal() {
                   className="flex flex-col rounded-xl border border-zinc-200/80 bg-white/90 p-3 dark:border-zinc-800/90 dark:bg-zinc-950/85"
                 >
                   <div className="relative rounded-lg bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-900/40 dark:ring-zinc-800/50">
-                    {project.video ? (
+                    {project.id === 'project-everyday-impeccable' ? (
+                      <EverydayImpeccableCardPreview
+                        onOpenLab={() => setShowImpeccableLab(true)}
+                      />
+                    ) : project.video ? (
                       <ProjectVideo src={project.video} />
                     ) : (
                       <div className="flex aspect-video w-full flex-col items-center justify-center gap-1.5 rounded-xl bg-zinc-100/90 p-4 text-center dark:bg-zinc-900/90">
@@ -406,14 +416,24 @@ export default function Personal() {
 
                   <div className="mt-2.5 flex flex-1 flex-col px-0.5">
                     <div className="flex items-start justify-between gap-2">
-                      <a
-                        className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                        href={project.link}
-                        target="_blank"
-                      >
-                        {project.name}
-                        <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </a>
+                      {project.link.startsWith('/') ? (
+                        <Link
+                          className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                          href={project.link}
+                        >
+                          {project.name}
+                          <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                      ) : (
+                        <a
+                          className="font-base group relative inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                          href={project.link}
+                          target="_blank"
+                        >
+                          {project.name}
+                          <ExternalLinkIcon className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </a>
+                      )}
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
@@ -498,14 +518,28 @@ export default function Personal() {
                                 ))}
                               </div>
                             </div>
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
-                            >
-                              View Project
-                              <ExternalLinkIcon className="h-3.5 w-3.5" />
-                            </a>
+                            <div className="flex flex-wrap gap-2">
+                              {project.id === 'project-everyday-impeccable' && (
+                                <button
+                                  type="button"
+                                  onClick={() => setShowImpeccableLab(true)}
+                                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                                >
+                                  <SparklesIcon className="h-3.5 w-3.5" />
+                                  Try Interactive Before/After Lab
+                                </button>
+                              )}
+                              <a
+                                href={project.link}
+                                target={project.link.startsWith('/') ? undefined : '_blank'}
+                                className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+                              >
+                                {project.link.startsWith('/')
+                                  ? 'Open Full Showcase Page'
+                                  : 'View Project'}
+                                <ExternalLinkIcon className="h-3.5 w-3.5" />
+                              </a>
+                            </div>
                           </div>
                         </MorphingDialogContent>
                         <MorphingDialogClose
@@ -525,6 +559,16 @@ export default function Personal() {
                     </MorphingDialog>
 
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {project.id === 'project-everyday-impeccable' && (
+                        <button
+                          type="button"
+                          onClick={() => setShowImpeccableLab(true)}
+                          className="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-2.5 py-0.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                        >
+                          <SparklesIcon className="h-3 w-3" />
+                          Interactive Examples
+                        </button>
+                      )}
                       {project.techStack.map((tech, index) => (
                         <span
                           key={index}
@@ -987,6 +1031,11 @@ export default function Personal() {
           </div>
         )}
       </motion.div>
+
+      <EverydayImpeccableModal
+        open={showImpeccableLab}
+        onClose={() => setShowImpeccableLab(false)}
+      />
     </motion.div>
   )
 }

@@ -13,6 +13,7 @@ import {
   MoonIcon,
   RotateCcwIcon,
   RotateCwIcon,
+  SparklesIcon,
   SunIcon,
   SunsetIcon,
   Volume2Icon,
@@ -20,6 +21,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from 'lucide-react'
+import { EverydayImpeccableModal } from '@/components/everyday-impeccable/EverydayImpeccableLab'
 import { soundEngine } from '@/lib/game/sound'
 import type {
   ActiveDialogue,
@@ -45,7 +47,10 @@ const TOTAL_DISCOVERABLES = AGENTS_3D.length + BUILDINGS_3D.length
 
 export function DsWorldExperience() {
   const [activeTab, setActiveTab] = useState<DsTab>('dex')
-  const [selectedProjectId, setSelectedProjectId] = useState('project-maops')
+  const [selectedProjectId, setSelectedProjectId] = useState(
+    'project-everyday-impeccable',
+  )
+  const [showImpeccableLab, setShowImpeccableLab] = useState(false)
   const [dialogue, setDialogue] = useState<ActiveDialogue | null>(null)
   const [typedChars, setTypedChars] = useState(0)
   const [dpadDir, setDpadDir] = useState<Direction | null>(null)
@@ -461,6 +466,23 @@ export function DsWorldExperience() {
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-2 dark:border-zinc-800">
                     <div className="flex flex-wrap gap-1.5">
+                      {(dialogue.projectId === 'project-everyday-impeccable' ||
+                        dialogue.relatedProjectIds?.includes(
+                          'project-everyday-impeccable',
+                        )) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundEngine.play('confirm', 0.16)
+                            setSelectedProjectId('project-everyday-impeccable')
+                            setShowImpeccableLab(true)
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-blue-700"
+                        >
+                          <SparklesIcon className="h-3.5 w-3.5" />
+                          Try Live Examples
+                        </button>
+                      )}
                       {dialogue.relatedProjectIds &&
                       dialogue.relatedProjectIds.length > 1 ? (
                         dialogue.relatedProjectIds.map((pid, idx) => (
@@ -553,6 +575,7 @@ export function DsWorldExperience() {
               selectedProjectId={selectedProjectId}
               onSelectProject={setSelectedProjectId}
               onFastTravel={(x, z) => handleFastTravel(x, z)}
+              onOpenImpeccableLab={() => setShowImpeccableLab(true)}
               player={player}
               agents={agents}
               feedEvents={feedEvents}
@@ -634,6 +657,11 @@ export function DsWorldExperience() {
           </div>
         </aside>
       </main>
+
+      <EverydayImpeccableModal
+        open={showImpeccableLab}
+        onClose={() => setShowImpeccableLab(false)}
+      />
     </div>
   )
 }

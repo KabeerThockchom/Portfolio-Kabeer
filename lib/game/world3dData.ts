@@ -103,11 +103,11 @@ export const DISTRICTS_3D: Array<
   },
   {
     id: 'park',
-    name: 'Career & Arcade Park',
-    subtitle: 'Background, Writing & AI Monopoly Arena',
+    name: 'Design Studio & Park',
+    subtitle: 'everyday-impeccable Studio · Career Pavilion · AI Monopoly',
     accent: '#059669',
-    spawn: { x: 11.4, z: 4.8 },
-    featuredProjectId: 'project-monopoly',
+    spawn: { x: 8.2, z: 2.6 },
+    featuredProjectId: 'project-everyday-impeccable',
   },
 ]
 
@@ -129,9 +129,9 @@ export const BUILDINGS_3D: Building3DConfig[] = [
     doorPos: { x: -12.2, z: -6.2 },
     accent: '#2563eb',
     badgeText: 'DATABRICKS',
-    projectIds: ['project-maops', 'project-coda'],
+    projectIds: ['project-maops', 'project-coda', 'project-tf-dab'],
     greeting:
-      'FY26 Databricks Field Engineering (165% of consumption quota, 140% of AL quota): Multi-Agent Retail Ops Reference Architecture & CODA Browser Coding Agents on Databricks Apps (4 agents, 39 skills, auto MLflow tracing).',
+      'FY26 Databricks Field Engineering (165% of consumption quota, 140% of AL quota): Multi-Agent Retail Ops, CODA Browser Coding Agents (4 agents, 39 skills, MLflow tracing), and the Terraform + DAB Blueprint.',
     props: [
       // Retail supply-chain delivery truck + Delta Lakehouse storage silo
       {
@@ -412,6 +412,43 @@ export const BUILDINGS_3D: Building3DConfig[] = [
       'Databricks Field Engineering (165% of consumption quota, 140% of AL quota across 21+ greenfield F500s), EY Senior Applied AI Engineer, Stealth Startup Founder, UT Austin M.S. Data Science — open the Resume tab for PDF and full experience.',
     props: [],
   },
+  {
+    id: 'bldg-design-studio',
+    name: 'Everyday Impeccable Design Studio',
+    shortLabel: 'Design Studio',
+    billboardTitle: 'EVERYDAY IMPECCABLE',
+    billboardMetric: '27 SKILLS · 16 RULES',
+    district: 'park',
+    model: '/game/models/commercial/fin-studio.glb',
+    x: 8.2,
+    z: 5.0,
+    scale: 2.6,
+    rotY: Math.PI,
+    colliderHalfW: 1.7,
+    colliderHalfD: 1.7,
+    doorPos: { x: 8.2, z: 2.3 },
+    accent: '#059669',
+    badgeText: 'DESIGN SKILLS',
+    projectIds: ['project-everyday-impeccable', 'project-wezterm-kit'],
+    greeting:
+      'Welcome to the Everyday Impeccable Design Studio — Impeccable visual craft fused with Don Norman’s The Design of Everyday Things (27 coding-agent skills, 8 manuals, 16-rule Norman-Door + AI-Slop detector) plus WezTerm + Claude Code Kit. Click "Try Live Examples" to test Before/After UIs & the live code detector!',
+    props: [
+      {
+        model: '/game/models/minishop/display-flowers.glb',
+        dx: -1.8,
+        dz: -1.7,
+        scale: 1.25,
+        rotY: Math.PI,
+      },
+      {
+        model: '/game/models/suburban/planter.glb',
+        dx: 1.8,
+        dz: -1.7,
+        scale: 1.4,
+        rotY: 0,
+      },
+    ],
+  },
 ]
 
 export const AGENTS_3D: Agent3DConfig[] = [
@@ -563,6 +600,27 @@ export const AGENTS_3D: Agent3DConfig[] = [
       'Watch the gameplay video in the Projects inspector!',
     ],
   },
+  {
+    id: 'agent-impeccable',
+    name: 'Design Craft Agent',
+    role: 'everyday-impeccable Studio',
+    model: '/game/models/chars/browser-bot.glb',
+    district: 'park',
+    home: { x: 7.4, z: 2.8 },
+    patrolRadius: 1.5,
+    projectId: 'project-everyday-impeccable',
+    accent: '#059669',
+    idleChatter: [
+      '0 Norman Doors detected',
+      '27 skills · 16 static rules',
+      'Fixing stove-burner mapping',
+      'Undo toast > window.confirm()',
+    ],
+    dialogue: [
+      'I run everyday-impeccable — 27 design skills fusing Impeccable visual craft with Don Norman’s The Design of Everyday Things, plus a deterministic 16-rule Norman-Door + AI-Slop detector.',
+      'Click "Try Live Examples" right below to compare broken Norman-Door UIs vs. everyday-impeccable upgrades and test the 16-rule code scanner live!',
+    ],
+  },
 ]
 
 export const CARS_3D: Car3DConfig[] = [
@@ -605,6 +663,12 @@ export const PROJECT_3D_LOCATIONS: Record<
   string,
   { x: number; z: number; district: string; buildingName: string }
 > = {
+  'project-everyday-impeccable': {
+    x: 8.2,
+    z: 2.3,
+    district: 'Design Studio & Park',
+    buildingName: 'Everyday Impeccable Design Studio',
+  },
   'project-maops': {
     x: -12.2,
     z: -5.4,
@@ -668,8 +732,20 @@ export const PROJECT_3D_LOCATIONS: Record<
   'project-monopoly': {
     x: 13.4,
     z: 5.8,
-    district: 'Career & Arcade Park',
+    district: 'Design Studio & Park',
     buildingName: 'AI Monopoly Arena',
+  },
+  'project-tf-dab': {
+    x: -12.2,
+    z: -5.4,
+    district: 'Databricks & Agents',
+    buildingName: 'Databricks Lakehouse HQ',
+  },
+  'project-wezterm-kit': {
+    x: 8.2,
+    z: 2.3,
+    district: 'Design Studio & Park',
+    buildingName: 'Everyday Impeccable Design Studio',
   },
 }
 

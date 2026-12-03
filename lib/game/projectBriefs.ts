@@ -21,6 +21,23 @@ export type OpenSourceRepo = {
 }
 
 export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
+  'project-everyday-impeccable': {
+    id: 'project-everyday-impeccable',
+    category: 'Open Source · Agentic Design Systems',
+    tagline:
+      '27 coding-agent design skills + 16-rule Norman-Door & AI-Slop detector',
+    metrics: [
+      { value: '27 Skills', label: 'Claude/Cursor/Codex' },
+      { value: '16 Rules', label: '9 DOET + 7 Craft' },
+      { value: '8 Manuals', label: 'Design Psychology' },
+    ],
+    bullets: [
+      'AI coding agents frequently generate **Beautiful Norman Doors** (mystery icons, hover-only controls, blaming errors) or dull wireframes that miss visual craft.',
+      'Fused **Impeccable visual craft** with **Don Norman’s The Design of Everyday Things** into **27 skills** (6 new Norman interaction superpowers), **8 deep manuals**, and a zero-dependency **16-rule static detector** (`scripts/detect.py`) with JSON/SARIF CI output.',
+      'Try the **interactive Before/After demos & live 16-rule code scanner** right here to feel how it upgrades real interfaces across Visceral, Behavioral, and Reflective levels.',
+    ],
+    readmeNote: 'Open-source Apache 2.0 · github.com/KabeerThockchom/everyday-impeccable',
+  },
   'project-maops': {
     id: 'project-maops',
     category: 'Databricks · Field Engineering',
@@ -187,10 +204,50 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
       'Sustained **10K+ daily queries** at **95% accuracy**, streamlining daily investment research.',
     ],
   },
+  'project-tf-dab': {
+    id: 'project-tf-dab',
+    category: 'Databricks · Production IaC Blueprint',
+    tagline:
+      'Reusable Terraform modules (E2, UC, SPs) + config-driven SDP Asset Bundle + OIDC CI/CD',
+    metrics: [
+      { value: 'Terraform', label: 'E2 + Unity Catalog' },
+      { value: 'DAB + SDP', label: 'Config-Driven' },
+      { value: 'OIDC CI/CD', label: 'Zero Static Keys' },
+    ],
+    bullets: [
+      'Enterprise teams needed a clean separation between **Terraform infrastructure** and **Databricks Asset Bundle** pipelines with branch-based promotion.',
+      'Built reusable Terraform modules (E2 workspace, **Unity Catalog**, service principals) paired with a config-driven **Spark Declarative Pipelines** DAB, per-env state, and **GitHub Actions OIDC**.',
+      'Includes a bundled **Claude Code skill** so teams can stand up governed multi-environment estates cleanly from day one.',
+    ],
+  },
+  'project-wezterm-kit': {
+    id: 'project-wezterm-kit',
+    category: 'Open Source · AI Engineering DevEx',
+    tagline:
+      'Portable WezTerm + Claude Code setup with live context HUD & Cmd+Click line jump',
+    metrics: [
+      { value: '1-Command', label: 'Installer' },
+      { value: 'Live HUD', label: 'Model · Ctx · Git' },
+      { value: 'Cmd+Click', label: 'Open at Line' },
+    ],
+    bullets: [
+      'High-velocity **Claude Code** workflows lose time to repetitive copying, locating edited lines, and tracking context usage across panes.',
+      'Packaged **copy-on-select**, `Cmd+Click` file:line jump straight into Cursor/VS Code, a **live HUD statusline** (model, context %, branch, session ID), and smart pane tiling into a single installer.',
+      'Shareable across teams so any engineer can replicate an agentic terminal workflow in under 60 seconds.',
+    ],
+  },
 }
 
 /** Public repositories verified directly from GitHub (`gh repo list KabeerThockchom`) */
 export const PUBLIC_GITHUB_REPOS: OpenSourceRepo[] = [
+  {
+    name: 'everyday-impeccable',
+    url: 'https://github.com/KabeerThockchom/everyday-impeccable',
+    summary:
+      'Impeccable visual craft fused with Don Norman’s The Design of Everyday Things — 27 agent skills, 8 manuals, and a 16-rule Norman-Door + AI-Slop detector.',
+    metrics: '27 Skills · 16 Rules',
+    stack: ['Claude Code', 'Cursor', 'Codex', 'Python'],
+  },
   {
     name: 'databricks-terraform-dab-blueprint',
     url: 'https://github.com/KabeerThockchom/databricks-terraform-dab-blueprint',

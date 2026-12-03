@@ -29,6 +29,7 @@ import { PROJECT_BRIEFS, PUBLIC_GITHUB_REPOS } from '@/lib/game/projectBriefs'
 import { soundEngine } from '@/lib/game/sound'
 import type { DsTab, FeedEvent } from '@/lib/game/types'
 import {
+  AGENTS_3D,
   BUILDINGS_3D,
   DISTRICTS_3D,
   WORLD_HALF_X,
@@ -47,6 +48,7 @@ type AgentDexConsoleProps = {
   selectedProjectId: string
   onSelectProject: (projectId: string) => void
   onFastTravel: (x: number, z: number, label: string) => void
+  onOpenImpeccableLab: () => void
   player: Player3DSnapshot
   agents: MiniAgent3DDot[]
   feedEvents: FeedEvent[]
@@ -81,6 +83,7 @@ export function AgentDexConsole({
   selectedProjectId,
   onSelectProject,
   onFastTravel,
+  onOpenImpeccableLab,
   player,
   agents,
   feedEvents,
@@ -308,6 +311,19 @@ export function AgentDexConsole({
 
               {/* Primary CTAs */}
               <div className="mt-3 flex flex-wrap gap-1.5">
+                {selectedProject.id === 'project-everyday-impeccable' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.play('confirm', 0.16)
+                      onOpenImpeccableLab()
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700"
+                  >
+                    <SparklesIcon className="h-3.5 w-3.5" />
+                    Try Live Examples
+                  </button>
+                )}
                 {selectedProject.video && (
                   <button
                     type="button"
@@ -323,12 +339,12 @@ export function AgentDexConsole({
                 )}
                 <a
                   href={selectedProject.link}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={selectedProject.link.startsWith('/') ? undefined : '_blank'}
+                  rel={selectedProject.link.startsWith('/') ? undefined : 'noreferrer'}
                   className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-blue-600 transition hover:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-blue-400 dark:hover:bg-zinc-800"
                 >
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
-                  Live / Overview
+                  {selectedProject.link.startsWith('/') ? 'Full Showcase' : 'Live / Overview'}
                 </a>
                 {selectedProject.githubUrl && (
                   <a
@@ -565,7 +581,7 @@ export function AgentDexConsole({
                   Live Agent Activity
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  Real-time telemetry from the 7 roaming showcase agents
+                  Real-time telemetry from the {AGENTS_3D.length} roaming showcase agents
                 </div>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">

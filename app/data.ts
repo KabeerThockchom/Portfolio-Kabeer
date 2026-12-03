@@ -10,6 +10,7 @@ export type Project = {
   id: string
   techStack: string[]
   githubUrl?: string
+  interactiveDemoUrl?: string
 }
 
 export type WorkExperience = {
@@ -65,6 +66,34 @@ export const IMPACT_HEADLINE_METRICS: {
 ]
 
 export const PROJECTS: Project[] = [
+  {
+    name: 'everyday-impeccable — Design Skill Suite & Norman-Door Detector',
+    description:
+      'Impeccable visual craft fused with Don Norman’s The Design of Everyday Things: 27 coding-agent design skills, 8 reference manuals, and a deterministic 16-rule Norman-Door + AI-Slop detector.',
+    headlineMetrics: [
+      { value: '27 Skills', label: 'Claude · Cursor · Codex' },
+      { value: '16 Rules', label: 'Norman + Craft Lint' },
+      { value: '8 Manuals', label: 'DOET Psychology' },
+    ],
+    bullets: [
+      'AI coding agents routinely ship **“Beautiful Norman Doors”** (slick gradients with hidden hover actions, mystery icons, and blaming errors) or bland wireframes that fail visceral craft.',
+      'Fused **Impeccable visual craft** with **Don Norman’s The Design of Everyday Things** into **27 modular agent skills** (including 6 brand-new Norman superpowers: `/signify`, `/map`, `/constrain`, `/feedback`, `/error-proof`, `/mental-model`), **8 reference manuals**, and a zero-dependency Python **16-rule static detector** (`scripts/detect.py`) with JSON & SARIF CI output.',
+      'Turns generic AI UIs into calm, zero-violation interfaces across **Visceral, Behavioral, and Reflective** levels — installable via 1 command for **Claude Code, Cursor, and Codex**.',
+    ],
+    link: '/everyday-impeccable',
+    video: '',
+    id: 'project-everyday-impeccable',
+    techStack: [
+      'Claude Code / Cursor / Codex',
+      'Don Norman (DOET)',
+      'Design Systems',
+      'Python (Zero-Dep)',
+      'WCAG 2.1 AA',
+      'SARIF / CI',
+    ],
+    githubUrl: 'https://github.com/KabeerThockchom/everyday-impeccable',
+    interactiveDemoUrl: '/everyday-impeccable',
+  },
   {
     name: 'Multi-Agent Retail Ops Reference Architecture',
     description:
@@ -342,6 +371,54 @@ export const PROJECTS: Project[] = [
       'https://drive.google.com/file/d/1EHut11qbjjMfP9NFr_PehOyNb5ul_bfK/view?usp=drive_link',
     id: 'project-monopoly',
     techStack: ['JavaScript', 'OpenAI', 'Anthropic', 'Gemini'],
+  },
+  {
+    name: 'Databricks Terraform + DAB Blueprint',
+    description:
+      'Production-shaped Databricks estate as code: reusable Terraform modules (E2, Unity Catalog, service principals) + config-driven Spark Declarative Pipelines Asset Bundle with GitHub Actions OIDC.',
+    headlineMetrics: [
+      { value: 'Terraform', label: 'E2 + Unity Catalog' },
+      { value: 'DAB + SDP', label: 'Config-Driven' },
+      { value: 'OIDC CI/CD', label: 'Branch Promotion' },
+    ],
+    bullets: [
+      'Enterprise data teams needed a clean, repeatable boundary between **cloud/workspace infrastructure** and **workspace data pipelines** without static long-lived tokens.',
+      'Architected reusable **Terraform modules** (E2 workspace, **Unity Catalog**, service principals, `streams_config`) paired with a **Databricks Asset Bundle** running config-driven **Spark Declarative Pipelines**, isolated state per environment, and **GitHub Actions OIDC**.',
+      'Open-sourced as a **production-shaped reference blueprint** with a bundled **Claude Code skill** so teams can bootstrap governed multi-environment Databricks estates in hours.',
+    ],
+    link: 'https://github.com/KabeerThockchom/databricks-terraform-dab-blueprint',
+    video: '',
+    id: 'project-tf-dab',
+    techStack: [
+      'Terraform',
+      'Databricks Asset Bundles',
+      'Unity Catalog',
+      'Spark Declarative Pipelines',
+      'AWS',
+      'GitHub Actions OIDC',
+    ],
+    githubUrl:
+      'https://github.com/KabeerThockchom/databricks-terraform-dab-blueprint',
+  },
+  {
+    name: 'WezTerm + Claude Code Kit',
+    description:
+      'Portable high-velocity terminal setup for AI-native engineering: copy-on-select, Cmd+Click file:line jump straight into Cursor/VS Code, live context/git HUD statusline, and smart pane tiling.',
+    headlineMetrics: [
+      { value: '1-Command', label: 'Installer' },
+      { value: 'Live HUD', label: 'Model · Ctx · Git' },
+      { value: 'Cmd+Click', label: 'Jump to Line' },
+    ],
+    bullets: [
+      'Running parallel **Claude Code** sessions across repos creates constant friction around copying output, jumping to edited lines, and tracking remaining context windows.',
+      'Built a portable **WezTerm + Claude Code** configuration with **hover/copy-on-select**, `Cmd+Click` path hyperlinks (`file.py:42` → opens directly at line 42), a **live HUD statusline** (model, context %, git branch, session ID), and smart pane tiling.',
+      'Packaged into a **single portable installer** so any engineer can replicate the full agentic terminal workflow in under a minute.',
+    ],
+    link: 'https://github.com/KabeerThockchom/wezterm-claude-kit',
+    video: '',
+    id: 'project-wezterm-kit',
+    techStack: ['Lua', 'WezTerm', 'Claude Code', 'Shell', 'Developer Experience'],
+    githubUrl: 'https://github.com/KabeerThockchom/wezterm-claude-kit',
   },
 ]
 
