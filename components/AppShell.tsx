@@ -7,9 +7,9 @@ import { Footer } from '@/app/footer'
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const isGameWorld = pathname === '/world'
+  const standalone = pathname === '/world' || pathname === '/revamp'
 
-  if (isGameWorld) {
+  if (standalone) {
     return <>{children}</>
   }
 
